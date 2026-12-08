@@ -7,9 +7,6 @@ LANDING_BUCKET = "landing"
 # Raw extracted layer storing PyArrow-decompressed Parquet files.
 BRONZE_BUCKET = "bronze"
 
-# Cleansed operational layer storing deduplicated, type-casted Apache Iceberg tables.
-SILVER_BUCKET = "silver"
-
 # The emails that will be used to send notifications from Airflow DAGs on failure, retries, and etc.
 ALERT_EMAILS = ["timchukilia@gmail.com"]
 
@@ -32,10 +29,8 @@ BRONZE_ENTRYPOINT_MODULE = "src.bronze.entrypoint"
 # The max size in bytes of each decompressed JSON file.
 MAX_JSON_SIZE_BYTES = 8 * 1024 * 1024
 
-# The Parquet layout of the bronze files, tuned for the Spark silver layer:
-# files of roughly 128-512 MB, row groups of roughly 64-128 MB so that Spark can
-# split large files on row-group boundaries. The row counts depend on the average
-# row width.
+# Parquet files target roughly 128-512 MB with 64-128 MB row groups.
+# The size in bytes depends on the average row width.
 PARQUET_MAX_ROWS_PER_FILE = 5_000_000
 PARQUET_MAX_ROWS_PER_GROUP = 1_000_000
 PARQUET_MIN_ROWS_PER_GROUP = 500_000
